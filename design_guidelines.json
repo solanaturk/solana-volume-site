@@ -1,0 +1,133 @@
+{
+  "project_name": "Solana Bot Platform",
+  "design_philosophy": {
+    "identity": "E1: The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix Terminal aesthetics with High-End Fintech.",
+      "Emotion First: Every pixel must scream 'Speed' and 'Precision'.",
+      "Content is King: Data is the art. Charts and numbers are the heroes.",
+      "Contrast: High-voltage neon against deep obsidian black."
+    ],
+    "anti_patterns": [
+      "No generic 'SaaS Blue' or 'Bootstrap' layouts.",
+      "No 'Inter' font for headings.",
+      "No smooth, boring gradients. Use sharp, glowing edges.",
+      "No 'Center-Everything'. Use asymmetry and tension."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Unbounded, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "usage_rules": [
+      "Headings (H1-H3): Use 'Unbounded' with tight tracking (-0.02em).",
+      "Data/Numbers/Code: ALWAYS use 'JetBrains Mono'.",
+      "Body Text: Use 'Manrope' for high legibility.",
+      "Nav/Labels: Uppercase 'JetBrains Mono' with wide tracking (0.1em)."
+    ],
+    "installation": "Import from Google Fonts: https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap"
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": "#050505",
+      "surface": "#0A0A0A",
+      "surface_highlight": "#121212",
+      "border": "#27272A",
+      "primary": "#14F195",
+      "primary_glow": "0 0 20px rgba(20, 241, 149, 0.5)",
+      "secondary": "#9945FF",
+      "accent_blue": "#00C2FF",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "success": "#14F195",
+      "error": "#FF3B30",
+      "warning": "#FFCC00"
+    },
+    "tailwind_extension": {
+      "colors": {
+        "solana-green": "#14F195",
+        "solana-purple": "#9945FF",
+        "obsidian": "#050505",
+        "charcoal": "#0A0A0A"
+      },
+      "boxShadow": {
+        "neon-green": "0 0 10px rgba(20, 241, 149, 0.3), 0 0 20px rgba(20, 241, 149, 0.1)",
+        "neon-purple": "0 0 10px rgba(153, 69, 255, 0.3), 0 0 20px rgba(153, 69, 255, 0.1)"
+      }
+    }
+  },
+  "layout_strategies": {
+    "marketing": {
+      "grid_type": "Tetris Grid",
+      "description": "Asymmetrical, art-focused layout. Use large 'Unbounded' typography.",
+      "spacing": "Generous (p-12 to p-24).",
+      "hero_style": "Split screen: Left text (heavy), Right 3D/Abstract visual."
+    },
+    "dashboard": {
+      "grid_type": "High Density Grid",
+      "description": "Bento-box style. 100% width utilization. No gaps > 16px.",
+      "surface_style": "Grid Borders (1px border-r and border-b on items).",
+      "card_style": "Flat, sharp corners (rounded-sm), 1px border, no shadow unless hovered."
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-solana-green text-black font-bold hover:shadow-neon-green transition-all rounded-sm uppercase tracking-wide font-mono",
+      "secondary": "border border-solana-purple text-solana-purple hover:bg-solana-purple/10 rounded-sm uppercase tracking-wide font-mono"
+    },
+    "cards": {
+      "marketing": "bg-charcoal border border-white/10 hover:border-solana-green/50 transition-colors rounded-lg p-8",
+      "dashboard": "bg-obsidian border border-white/5 p-4 rounded-sm"
+    },
+    "inputs": {
+      "style": "bg-black border border-white/20 focus:border-solana-green focus:ring-1 focus:ring-solana-green rounded-sm font-mono text-sm"
+    },
+    "charts": {
+      "library": "Recharts (via Shadcn)",
+      "style": "Use 'monotone' lines. Stroke width 2px. Hide grid lines or make them very subtle (opacity 0.1). Use gradients for area fills."
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Use a subtle 'noise' overlay on the background to prevent banding and add grit.",
+    "effects": [
+      "Tracing Beam: Animated gradient borders for pricing cards.",
+      "Glassmorphism: Only for sticky headers (backdrop-blur-xl, bg-black/70).",
+      "Glow: Use drop-shadows on text for 'Neon' effect on key headings."
+    ]
+  },
+  "image_urls": {
+    "hero_background": "https://images.unsplash.com/photo-1737505599162-d9932323a889?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "bundler_bot_feature": "https://images.unsplash.com/photo-1680992046617-e2e35451bcdb?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "pro_tier_visual": "https://images.unsplash.com/photo-1645070858656-816d780df8e0?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "volume_bot_visual": "https://images.unsplash.com/photo-1762278804941-27ff5cba5a2e?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS FIRST: Add the Google Fonts link to index.html or import in CSS.",
+    "2. CONFIGURE TAILWIND: Update tailwind.config.js with the 'solana-green', 'solana-purple', and 'obsidian' colors.",
+    "3. OVERRIDE SHADCN: Go to index.css and update the .dark root variables. Set --background to 0 0% 2% (Obsidian) and --primary to 155 89% 51% (Solana Green).",
+    "4. BUILD LAYOUTS: Use the 'Tetris' grid for the Landing Page. Use 'High Density' grid for the Dashboard.",
+    "5. DATA-TESTID: Ensure every button and input has a data-testid attribute.",
+    "6. NO LIGHT MODE: Force dark mode by default. This is a crypto trading tool.",
+    "7. USE LUCIDE ICONS: Use lucide-react for all icons."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms.",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠 etc.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Components MUST use named exports.",
+    "Pages MUST use default exports.",
+    "Use sonner for toasts."
+  ]
+}
