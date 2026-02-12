@@ -18,30 +18,41 @@ const LandingPage = () => {
     successfulTokens: 0
   });
 
-  // Token counter system - resets at 12:00 daily
+  // Token counter system - resets at 12:00 daily with realistic Pump.fun rates
   useEffect(() => {
     const initializeStats = () => {
       const now = new Date();
       const lastReset = localStorage.getItem('lastReset');
       const today12PM = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      const tomorrow12PM = new Date(today12PM.getTime() + 24 * 60 * 60 * 1000);
       
-      // Check if we need to reset (past 12:00 today and last reset was before today's 12:00)
-      if (!lastReset || new Date(lastReset) < today12PM && now >= today12PM) {
-        // Reset counters
-        const initialTotal = Math.floor(Math.random() * 100) + 50; // Start between 50-150
-        const initialSuccess = Math.floor(initialTotal * 0.015); // ~1.5% success rate
+      // Determine which 12:00 to use (today or tomorrow)
+      const resetTime = now >= today12PM ? today12PM : new Date(today12PM.getTime() - 24 * 60 * 60 * 1000);
+      
+      // Check if we need to reset
+      if (!lastReset || new Date(lastReset) < resetTime) {
+        // Calculate elapsed time since 12:00 today
+        const elapsedHours = (now - resetTime) / (1000 * 60 * 60);
+        
+        // Pump.fun averages 10,000-15,000 tokens per day
+        // That's ~833 tokens per hour, ~14 tokens per minute
+        const averageTokensPerHour = 850;
+        const initialTotal = Math.floor(elapsedHours * averageTokensPerHour);
+        
+        // ~1.2% success rate (120 out of 10,000)
+        const initialSuccess = Math.floor(initialTotal * 0.012);
         
         setStats({
           totalTokens: initialTotal,
           successfulTokens: initialSuccess
         });
         
-        localStorage.setItem('lastReset', today12PM.toISOString());
+        localStorage.setItem('lastReset', resetTime.toISOString());
         localStorage.setItem('totalTokens', initialTotal.toString());
         localStorage.setItem('successfulTokens', initialSuccess.toString());
       } else {
         // Load from localStorage
-        const savedTotal = parseInt(localStorage.getItem('totalTokens') || '50');
+        const savedTotal = parseInt(localStorage.getItem('totalTokens') || '0');
         const savedSuccess = parseInt(localStorage.getItem('successfulTokens') || '0');
         
         setStats({
@@ -53,12 +64,13 @@ const LandingPage = () => {
 
     initializeStats();
 
-    // Increment counters every 8-15 seconds (realistic token launch rate)
+    // Increment counters every 3-5 seconds (realistic Pump.fun rate)
+    // ~14 tokens per minute = 1 token every 4.3 seconds
     const interval = setInterval(() => {
       setStats(prev => {
         const newTotal = prev.totalTokens + 1;
-        // 1-2% chance of a successful token
-        const newSuccess = Math.random() < 0.015 ? prev.successfulTokens + 1 : prev.successfulTokens;
+        // 1.2% chance of a 5x token
+        const newSuccess = Math.random() < 0.012 ? prev.successfulTokens + 1 : prev.successfulTokens;
         
         const updated = {
           totalTokens: newTotal,
@@ -70,7 +82,7 @@ const LandingPage = () => {
         
         return updated;
       });
-    }, Math.random() * 7000 + 8000); // Random between 8-15 seconds
+    }, Math.random() * 2000 + 3000); // Random between 3-5 seconds
 
     return () => clearInterval(interval);
   }, []);
