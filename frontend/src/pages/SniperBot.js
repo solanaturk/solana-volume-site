@@ -10,6 +10,8 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import { Sparkles, Crosshair, Plus, Play, Pause, Trash2, Target, Clock } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -19,6 +21,7 @@ const SniperBot = () => {
   const navigate = useNavigate();
   const { connected, publicKey } = useWallet();
   const { connection } = useConnection();
+  const { t, language } = useLanguage();
   const [bots, setBots] = useState([]);
   const [newTokens, setNewTokens] = useState([]);
   const [showCreateForm, setShowCreateForm] = useState(false);
@@ -158,7 +161,10 @@ const SniperBot = () => {
                 <Button variant="ghost" className="font-mono" onClick={() => navigate('/analytics')}>Analytics</Button>
               </div>
             </div>
-            <WalletMultiButton data-testid="wallet-button" />
+            <div className="flex items-center gap-4">
+              <LanguageToggle />
+              <WalletMultiButton data-testid="wallet-button" />
+            </div>
           </div>
         </div>
       </nav>
