@@ -371,7 +371,13 @@ const LandingPage = () => {
         <div className="container mx-auto text-center">
           <div className="max-w-3xl mx-auto space-y-8">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-white">
-              {t('landing.cta_title')} <span className="text-solana-green glow-green">100x</span>?
+              {language === 'en' ? (
+                <>
+                  {t('landing.cta_title')} <span className="text-solana-green glow-green">100x</span>?
+                </>
+              ) : (
+                t('landing.cta_title')
+              )}
             </h2>
             <p className="text-xl text-muted-foreground font-body">
               {t('landing.cta_subtitle')}
