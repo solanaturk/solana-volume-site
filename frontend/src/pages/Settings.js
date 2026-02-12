@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { Sparkles, User, Bell, Shield, Mail } from 'lucide-react';
@@ -13,6 +15,7 @@ import { Sparkles, User, Bell, Shield, Mail } from 'lucide-react';
 const Settings = () => {
   const navigate = useNavigate();
   const { connected } = useWallet();
+  const { t } = useLanguage();
   const [settings, setSettings] = useState({
     emailNotifications: true,
     tradeAlerts: true,

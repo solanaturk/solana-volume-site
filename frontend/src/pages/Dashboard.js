@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Sparkles, Activity, Wallet as WalletIcon, Bot, TrendingUp, DollarSign, ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -14,6 +16,7 @@ const API = `${BACKEND_URL}/api`;
 const Dashboard = () => {
   const navigate = useNavigate();
   const { connected, publicKey } = useWallet();
+  const { t } = useLanguage();
   const [analytics, setAnalytics] = useState(null);
   const [bots, setBots] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -6,6 +6,8 @@ import { LAMPORTS_PER_SOL } from '@solana/web3.js';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
@@ -18,6 +20,7 @@ const API = `${BACKEND_URL}/api`;
 const WalletManagement = () => {
   const navigate = useNavigate();
   const { connected, publicKey } = useWallet();
+  const { t } = useLanguage();
   const { connection } = useConnection();
   const [wallets, setWallets] = useState([]);
   const [showAddForm, setShowAddForm] = useState(false);

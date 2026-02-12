@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Sparkles, TrendingUp, TrendingDown, DollarSign, Activity, Download } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { LanguageToggle } from '@/components/LanguageToggle';
 import axios from 'axios';
 import { toast } from 'sonner';
 
@@ -15,6 +17,7 @@ const API = `${BACKEND_URL}/api`;
 const Analytics = () => {
   const navigate = useNavigate();
   const { connected, publicKey } = useWallet();
+  const { t } = useLanguage();
   const [analytics, setAnalytics] = useState(null);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
