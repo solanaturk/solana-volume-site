@@ -147,6 +147,9 @@
     "delete": "Sil",
     "edit": "Düzenle",
     "save": "Kaydet",
-    "cancel": "İptal"
+    "cancel": "İptal",
+    "loading": "Yükleniyor...",
+    "create": "Oluştur",
+    "search": "Ara"
   }
 }
