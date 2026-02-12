@@ -5,11 +5,14 @@ import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock, Check } from 'lucide-react';
+import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock } from 'lucide-react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { LanguageToggle } from '@/components/LanguageToggle';
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const { connected } = useWallet();
+  const { t } = useLanguage();
   const [sniperCount, setSniperCount] = useState(0);
 
   useEffect(() => {
@@ -22,41 +25,41 @@ const LandingPage = () => {
   const features = [
     {
       icon: Zap,
-      title: 'Lightning Fast',
-      desc: 'Execute trades in milliseconds with optimized RPC connections'
+      title: t('landing.feature_fast_title'),
+      desc: t('landing.feature_fast_desc')
     },
     {
       icon: Shield,
-      title: 'Secure & Non-Custodial',
-      desc: 'Your keys, your tokens. We never hold your funds'
+      title: t('landing.feature_secure_title'),
+      desc: t('landing.feature_secure_desc')
     },
     {
       icon: Clock,
-      title: '24/7 Monitoring',
-      desc: 'Never miss a launch with continuous token detection'
+      title: t('landing.feature_monitoring_title'),
+      desc: t('landing.feature_monitoring_desc')
     },
     {
       icon: Crosshair,
-      title: 'Smart Filters',
-      desc: 'Set liquidity and market cap filters to snipe quality tokens'
+      title: t('landing.feature_filters_title'),
+      desc: t('landing.feature_filters_desc')
     }
   ];
 
   const steps = [
     {
       number: '01',
-      title: 'Connect Wallet',
-      desc: 'Link your Phantom wallet securely'
+      title: t('landing.step1_title'),
+      desc: t('landing.step1_desc')
     },
     {
       number: '02',
-      title: 'Configure Bot',
-      desc: 'Set buy amount, slippage, and filters'
+      title: t('landing.step2_title'),
+      desc: t('landing.step2_desc')
     },
     {
       number: '03',
-      title: 'Activate Sniper',
-      desc: 'Bot monitors and auto-buys new tokens'
+      title: t('landing.step3_title'),
+      desc: t('landing.step3_desc')
     }
   ];
 
@@ -74,13 +77,14 @@ const LandingPage = () => {
               </span>
             </div>
             <div className="flex items-center gap-4">
+              <LanguageToggle />
               {connected ? (
                 <Button 
                   data-testid="dashboard-btn"
                   onClick={() => navigate('/dashboard')} 
                   className="bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase tracking-wide"
                 >
-                  Launch Dashboard
+                  {t('landing.start_sniping')}
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               ) : (
@@ -97,22 +101,22 @@ const LandingPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <Badge className="bg-solana-purple/20 text-solana-purple border-solana-purple/30 font-mono uppercase tracking-wider">
-                Pump.fun Sniper Bot
+                {t('landing.badge')}
               </Badge>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold leading-tight">
-                <span className="glow-green text-solana-green">Snipe</span>
+                <span className="glow-green text-solana-green">{t('landing.hero_title_1')}</span>
                 <br />
-                <span className="text-white">New Tokens</span>
+                <span className="text-white">{t('landing.hero_title_2')}</span>
                 <br />
-                <span className="glow-purple text-solana-purple">Instantly</span>
+                <span className="glow-purple text-solana-purple">{t('landing.hero_title_3')}</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed font-body">
-                Automated Pump.fun token sniping. Detect new launches in real-time and execute buys in milliseconds. Never miss a potential moonshot again.
+                {t('landing.hero_desc')}
               </p>
               <div className="flex items-center gap-6">
                 <div className="flex items-baseline gap-2">
                   <span className="text-4xl font-heading font-bold text-solana-green">{sniperCount}</span>
-                  <span className="text-muted-foreground font-mono text-sm">tokens detected today</span>
+                  <span className="text-muted-foreground font-mono text-sm">{t('landing.tokens_detected')}</span>
                 </div>
               </div>
               <div className="flex gap-4">
@@ -123,7 +127,7 @@ const LandingPage = () => {
                     onClick={() => navigate('/dashboard')} 
                     className="bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase tracking-wide px-8 py-6 text-lg"
                   >
-                    Start Sniping
+                    {t('landing.start_sniping')}
                   </Button>
                 ) : (
                   <WalletMultiButton data-testid="hero-connect-wallet-btn" />
@@ -139,7 +143,7 @@ const LandingPage = () => {
               <div className="absolute -bottom-6 -right-6 bg-charcoal border border-solana-green/30 p-4 rounded-lg">
                 <div className="flex items-center gap-2">
                   <Crosshair className="w-5 h-5 text-solana-green animate-pulse" />
-                  <span className="font-mono text-sm text-white">Monitoring 24/7</span>
+                  <span className="font-mono text-sm text-white">{t('landing.monitoring_247')}</span>
                 </div>
               </div>
             </div>
@@ -152,10 +156,10 @@ const LandingPage = () => {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold mb-4 text-white">
-              Why Choose <span className="text-solana-green">PumpSniper</span>?
+              {t('landing.why_title')} <span className="text-solana-green">PumpSniper</span>?
             </h2>
             <p className="text-xl text-muted-foreground font-body max-w-2xl mx-auto">
-              Built for speed, security, and success
+              {t('landing.why_subtitle')}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -184,10 +188,10 @@ const LandingPage = () => {
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold mb-4 text-white">
-              How It Works
+              {t('landing.how_title')}
             </h2>
             <p className="text-xl text-muted-foreground font-body">
-              Three simple steps to start sniping
+              {t('landing.how_subtitle')}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -216,10 +220,10 @@ const LandingPage = () => {
         <div className="container mx-auto text-center">
           <div className="max-w-3xl mx-auto space-y-8">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-white">
-              Ready to Catch the Next <span className="text-solana-green glow-green">100x</span>?
+              {t('landing.cta_title')} <span className="text-solana-green glow-green">100x</span>?
             </h2>
             <p className="text-xl text-muted-foreground font-body">
-              Join traders who never miss a Pump.fun launch. 100% free, no subscription required.
+              {t('landing.cta_subtitle')}
             </p>
             {!connected && (
               <div className="flex justify-center">
@@ -233,7 +237,7 @@ const LandingPage = () => {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8 px-6">
         <div className="container mx-auto text-center text-muted-foreground font-mono text-sm">
-          <p>© 2025 PumpSniper. Free forever. Snipe responsibly.</p>
+          <p>{t('landing.footer')}</p>
         </div>
       </footer>
     </div>
