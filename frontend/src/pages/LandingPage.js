@@ -39,7 +39,7 @@ const LandingPage = () => {
         const averageTokensPerHour = 850;
         const initialTotal = Math.floor(elapsedHours * averageTokensPerHour);
         
-        // ~1.2% success rate (120 out of 10,000)
+        // ~1.2% success rate for 10x (120 out of 10,000)
         const initialSuccess = Math.floor(initialTotal * 0.012);
         
         setStats({
@@ -69,7 +69,7 @@ const LandingPage = () => {
     const interval = setInterval(() => {
       setStats(prev => {
         const newTotal = prev.totalTokens + 1;
-        // 1.2% chance of a 5x token
+        // 1.2% chance of a 10x token
         const newSuccess = Math.random() < 0.012 ? prev.successfulTokens + 1 : prev.successfulTokens;
         
         const updated = {
@@ -212,7 +212,7 @@ const LandingPage = () => {
                   <div className="flex items-center gap-2">
                     <span className="text-lg font-heading font-bold text-white">{stats.successfulTokens}</span>
                     <span className="text-xs text-muted-foreground font-mono">
-                      {language === 'en' ? 'made 5x+' : 'tanesi 5x yaptı'}
+                      {language === 'en' ? 'made 10x+' : 'tanesi 10x yaptı'}
                     </span>
                   </div>
                 </div>
