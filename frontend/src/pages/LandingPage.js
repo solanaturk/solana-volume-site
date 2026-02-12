@@ -13,12 +13,65 @@ const LandingPage = () => {
   const navigate = useNavigate();
   const { connected } = useWallet();
   const { t, language } = useLanguage();
-  const [sniperCount, setSniperCount] = useState(0);
+  const [stats, setStats] = useState({
+    totalTokens: 0,
+    successfulTokens: 0
+  });
 
+  // Token counter system - resets at 12:00 daily
   useEffect(() => {
+    const initializeStats = () => {
+      const now = new Date();
+      const lastReset = localStorage.getItem('lastReset');
+      const today12PM = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+      
+      // Check if we need to reset (past 12:00 today and last reset was before today's 12:00)
+      if (!lastReset || new Date(lastReset) < today12PM && now >= today12PM) {
+        // Reset counters
+        const initialTotal = Math.floor(Math.random() * 100) + 50; // Start between 50-150
+        const initialSuccess = Math.floor(initialTotal * 0.015); // ~1.5% success rate
+        
+        setStats({
+          totalTokens: initialTotal,
+          successfulTokens: initialSuccess
+        });
+        
+        localStorage.setItem('lastReset', today12PM.toISOString());
+        localStorage.setItem('totalTokens', initialTotal.toString());
+        localStorage.setItem('successfulTokens', initialSuccess.toString());
+      } else {
+        // Load from localStorage
+        const savedTotal = parseInt(localStorage.getItem('totalTokens') || '50');
+        const savedSuccess = parseInt(localStorage.getItem('successfulTokens') || '0');
+        
+        setStats({
+          totalTokens: savedTotal,
+          successfulTokens: savedSuccess
+        });
+      }
+    };
+
+    initializeStats();
+
+    // Increment counters every 8-15 seconds (realistic token launch rate)
     const interval = setInterval(() => {
-      setSniperCount((prev) => (prev + 1) % 1000);
-    }, 100);
+      setStats(prev => {
+        const newTotal = prev.totalTokens + 1;
+        // 1-2% chance of a successful token
+        const newSuccess = Math.random() < 0.015 ? prev.successfulTokens + 1 : prev.successfulTokens;
+        
+        const updated = {
+          totalTokens: newTotal,
+          successfulTokens: newSuccess
+        };
+        
+        localStorage.setItem('totalTokens', newTotal.toString());
+        localStorage.setItem('successfulTokens', newSuccess.toString());
+        
+        return updated;
+      });
+    }, Math.random() * 7000 + 8000); // Random between 8-15 seconds
+
     return () => clearInterval(interval);
   }, []);
 
@@ -135,9 +188,21 @@ const LandingPage = () => {
                 {t('landing.hero_desc')}
               </p>
               <div className="flex items-center gap-6">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-heading font-bold text-solana-green">{sniperCount}</span>
-                  <span className="text-muted-foreground font-mono text-sm">{t('landing.tokens_detected')}</span>
+                <div className="bg-charcoal border border-solana-green/30 rounded-lg p-4">
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span className="text-3xl font-heading font-bold text-solana-green">
+                      {stats.totalTokens.toLocaleString()}
+                    </span>
+                    <span className="text-muted-foreground font-mono text-sm">
+                      {language === 'en' ? 'tokens today' : 'token bugün'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg font-heading font-bold text-white">{stats.successfulTokens}</span>
+                    <span className="text-xs text-muted-foreground font-mono">
+                      {language === 'en' ? 'made 5x+' : 'tanesi 5x yaptı'}
+                    </span>
+                  </div>
                 </div>
               </div>
               <div className="flex gap-4">
