@@ -376,7 +376,9 @@ const LandingPage = () => {
                   {t('landing.cta_title')} <span className="text-solana-green glow-green">100x</span>?
                 </>
               ) : (
-                t('landing.cta_title')
+                <>
+                  Bir Sonraki <span className="text-solana-green glow-green">100x</span> İçin Hazır mısın?
+                </>
               )}
             </h2>
             <p className="text-xl text-muted-foreground font-body">
