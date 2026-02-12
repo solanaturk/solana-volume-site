@@ -21,11 +21,9 @@ const Dashboard = () => {
   const userId = publicKey?.toString() || 'demo-user';
 
   useEffect(() => {
-    if (!connected) {
-      navigate('/');
-      return;
+    if (connected) {
+      fetchData();
     }
-    fetchData();
   }, [connected, publicKey]);
 
   const fetchData = async () => {

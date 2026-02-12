@@ -30,11 +30,9 @@ const WalletManagement = () => {
   const userId = publicKey?.toString() || 'demo-user';
 
   useEffect(() => {
-    if (!connected) {
-      navigate('/');
-      return;
+    if (connected) {
+      fetchWallets();
     }
-    fetchWallets();
   }, [connected]);
 
   const fetchWallets = async () => {
