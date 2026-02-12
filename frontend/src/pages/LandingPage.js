@@ -5,14 +5,14 @@ import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock } from 'lucide-react';
+import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageToggle } from '@/components/LanguageToggle';
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const { connected } = useWallet();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [sniperCount, setSniperCount] = useState(0);
 
   useEffect(() => {
@@ -21,6 +21,27 @@ const LandingPage = () => {
     }, 100);
     return () => clearInterval(interval);
   }, []);
+
+  const bots = [
+    {
+      icon: Crosshair,
+      name: 'Sniper Bot',
+      nametr: 'Sniper Bot',
+      desc: 'Auto-detect and instantly purchase newly launched tokens',
+      desctr: 'Yeni çıkan tokenları otomatik tespit et ve anında satın al',
+      available: true,
+      badge: language === 'en' ? 'LIVE' : 'AKTIF'
+    },
+    {
+      icon: TrendingUp,
+      name: 'Bump Bot',
+      nametr: 'Bump Bot',
+      desc: 'Boost token rankings on Pump.fun trending page automatically',
+      desctr: 'Pump.fun trend sayfasında token sıralamasını otomatik yükselt',
+      available: false,
+      badge: language === 'en' ? 'COMING SOON' : 'ÇOK YAKINDA'
+    }
+  ];
 
   const features = [
     {
@@ -151,6 +172,72 @@ const LandingPage = () => {
         </div>
       </section>
 
+      {/* Bots Section - NEW */}
+      <section className="py-20 px-6 border-t border-white/5">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-heading font-bold mb-4 text-white">
+              {language === 'en' ? 'Trading Bots' : 'Trading Botları'}
+            </h2>
+            <p className="text-xl text-muted-foreground font-body max-w-2xl mx-auto">
+              {language === 'en' ? 'Powerful automation tools for Pump.fun ecosystem' : 'Pump.fun ekosistemi için güçlü otomasyon araçları'}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {bots.map((bot, idx) => {
+              const Icon = bot.icon;
+              return (
+                <Card
+                  key={idx}
+                  data-testid={`bot-card-${idx}`}
+                  className={`p-8 relative overflow-hidden ${
+                    bot.available 
+                      ? 'bg-charcoal border border-solana-green/30 card-hover cursor-pointer' 
+                      : 'bg-charcoal/50 border border-white/10'
+                  }`}
+                  onClick={() => bot.available && navigate('/bots')}
+                >
+                  <div className="absolute top-4 right-4">
+                    <Badge className={bot.available 
+                      ? 'bg-solana-green/20 text-solana-green border-solana-green/30 animate-pulse' 
+                      : 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30'
+                    }>
+                      {bot.badge}
+                    </Badge>
+                  </div>
+                  <div className="flex items-start gap-4 mb-4">
+                    <div className={`p-3 rounded-sm ${bot.available ? 'bg-solana-green/10 border border-solana-green/30' : 'bg-muted/10 border border-muted/30'}`}>
+                      <Icon className={`w-6 h-6 ${bot.available ? 'text-solana-green' : 'text-muted-foreground'}`} />
+                    </div>
+                    <div>
+                      <h3 className={`text-2xl font-heading font-bold mb-2 ${bot.available ? 'text-white' : 'text-muted-foreground'}`}>
+                        {language === 'en' ? bot.name : bot.nametr}
+                      </h3>
+                      <p className="text-muted-foreground font-body">
+                        {language === 'en' ? bot.desc : bot.desctr}
+                      </p>
+                    </div>
+                  </div>
+                  {bot.available && (
+                    <Button className="w-full mt-4 bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase">
+                      {language === 'en' ? 'Start Now' : 'Hemen Başla'}
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  )}
+                  {!bot.available && (
+                    <div className="mt-4 text-center">
+                      <p className="text-sm text-yellow-500 font-mono">
+                        {language === 'en' ? 'Under Development' : 'Geliştiriliyor'}
+                      </p>
+                    </div>
+                  )}
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-20 px-6 border-t border-white/5">
         <div className="container mx-auto">
@@ -178,8 +265,7 @@ const LandingPage = () => {
                   <p className="text-muted-foreground font-body text-sm">{feature.desc}</p>
                 </Card>
               );
-            })}
-          </div>
+            })}          </div>
         </div>
       </section>
 
