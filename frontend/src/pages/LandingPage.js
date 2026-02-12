@@ -5,88 +5,58 @@ import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Zap, TrendingUp, Target, Crosshair, Sparkles, ArrowRight, Check } from 'lucide-react';
+import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock, Check } from 'lucide-react';
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const { connected } = useWallet();
-  const [activeBot, setActiveBot] = useState(0);
+  const [sniperCount, setSniperCount] = useState(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveBot((prev) => (prev + 1) % 4);
-    }, 3000);
+      setSniperCount((prev) => (prev + 1) % 1000);
+    }, 100);
     return () => clearInterval(interval);
   }, []);
 
-  const bots = [
+  const features = [
     {
       icon: Zap,
-      name: 'Bundler Bot',
-      desc: 'Simultaneous multi-wallet token purchases at launch',
-      color: 'solana-green'
+      title: 'Lightning Fast',
+      desc: 'Execute trades in milliseconds with optimized RPC connections'
     },
     {
-      icon: TrendingUp,
-      name: 'Volume Bot',
-      desc: 'Artificial trading volume to boost visibility',
-      color: 'solana-purple'
+      icon: Shield,
+      title: 'Secure & Non-Custodial',
+      desc: 'Your keys, your tokens. We never hold your funds'
     },
     {
-      icon: Target,
-      name: 'Bump Bot',
-      desc: 'Push tokens up Pump.fun trending rankings',
-      color: 'solana-green'
+      icon: Clock,
+      title: '24/7 Monitoring',
+      desc: 'Never miss a launch with continuous token detection'
     },
     {
       icon: Crosshair,
-      name: 'Sniper Bot',
-      desc: 'Auto-detect and instantly purchase new tokens',
-      color: 'solana-purple'
+      title: 'Smart Filters',
+      desc: 'Set liquidity and market cap filters to snipe quality tokens'
     }
   ];
 
-  const pricing = [
+  const steps = [
     {
-      name: 'Free',
-      price: '$0',
-      features: [
-        '1 Active Bot',
-        '5 Wallets',
-        'Basic Analytics',
-        'Email Support'
-      ],
-      cta: 'Get Started'
+      number: '01',
+      title: 'Connect Wallet',
+      desc: 'Link your Phantom wallet securely'
     },
     {
-      name: 'Standard',
-      price: '$29.99',
-      period: '/month',
-      features: [
-        '5 Active Bots',
-        '20 Wallets',
-        'Advanced Analytics',
-        'Priority Support',
-        'CSV Export',
-        '2FA Security'
-      ],
-      cta: 'Start Free Trial',
-      popular: true
+      number: '02',
+      title: 'Configure Bot',
+      desc: 'Set buy amount, slippage, and filters'
     },
     {
-      name: 'Pro',
-      price: '$99.99',
-      period: '/month',
-      features: [
-        'Unlimited Bots',
-        'Unlimited Wallets',
-        'Real-time Analytics',
-        '24/7 Support',
-        'API Access',
-        'Custom Strategies',
-        'Dedicated Manager'
-      ],
-      cta: 'Contact Sales'
+      number: '03',
+      title: 'Activate Sniper',
+      desc: 'Bot monitors and auto-buys new tokens'
     }
   ];
 
@@ -99,8 +69,8 @@ const LandingPage = () => {
             <div className="flex items-center gap-2">
               <Sparkles className="w-8 h-8 text-solana-green" />
               <span className="text-2xl font-heading font-bold tracking-tight">
-                <span className="text-solana-green">SOL</span>
-                <span className="text-white">BOT</span>
+                <span className="text-solana-green">PUMP</span>
+                <span className="text-white">SNIPER</span>
               </span>
             </div>
             <div className="flex items-center gap-4">
@@ -110,7 +80,7 @@ const LandingPage = () => {
                   onClick={() => navigate('/dashboard')} 
                   className="bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase tracking-wide"
                 >
-                  Dashboard
+                  Launch Dashboard
                   <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               ) : (
@@ -127,19 +97,24 @@ const LandingPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <Badge className="bg-solana-purple/20 text-solana-purple border-solana-purple/30 font-mono uppercase tracking-wider">
-                Solana Trading Automation
+                Pump.fun Sniper Bot
               </Badge>
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold leading-tight">
-                <span className="glow-green text-solana-green">Automate</span>
+                <span className="glow-green text-solana-green">Snipe</span>
                 <br />
-                <span className="text-white">Your Pump.fun</span>
+                <span className="text-white">New Tokens</span>
                 <br />
-                <span className="glow-purple text-solana-purple">Trading</span>
+                <span className="glow-purple text-solana-purple">Instantly</span>
               </h1>
               <p className="text-xl text-muted-foreground leading-relaxed font-body">
-                Professional bot platform for Solana traders. Maximize token allocation, 
-                boost visibility, and automate strategies with intelligent trading bots.
+                Automated Pump.fun token sniping. Detect new launches in real-time and execute buys in milliseconds. Never miss a potential moonshot again.
               </p>
+              <div className="flex items-center gap-6">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-heading font-bold text-solana-green">{sniperCount}</span>
+                  <span className="text-muted-foreground font-mono text-sm">tokens detected today</span>
+                </div>
+              </div>
               <div className="flex gap-4">
                 {connected ? (
                   <Button 
@@ -148,7 +123,7 @@ const LandingPage = () => {
                     onClick={() => navigate('/dashboard')} 
                     className="bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase tracking-wide px-8 py-6 text-lg"
                   >
-                    Launch Dashboard
+                    Start Sniping
                   </Button>
                 ) : (
                   <WalletMultiButton data-testid="hero-connect-wallet-btn" />
@@ -159,44 +134,44 @@ const LandingPage = () => {
               <img
                 src="https://images.unsplash.com/photo-1737505599162-d9932323a889?crop=entropy&cs=srgb&fm=jpg&q=85"
                 alt="Solana Trading"
-                className="rounded-lg border border-white/10 shadow-neon-green"
+                className="rounded-lg border border-solana-green/30 shadow-neon-green"
               />
+              <div className="absolute -bottom-6 -right-6 bg-charcoal border border-solana-green/30 p-4 rounded-lg">
+                <div className="flex items-center gap-2">
+                  <Crosshair className="w-5 h-5 text-solana-green animate-pulse" />
+                  <span className="font-mono text-sm text-white">Monitoring 24/7</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Bots Section */}
+      {/* Features Section */}
       <section className="py-20 px-6 border-t border-white/5">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold mb-4 text-white">
-              Intelligent Trading Bots
+              Why Choose <span className="text-solana-green">PumpSniper</span>?
             </h2>
             <p className="text-xl text-muted-foreground font-body max-w-2xl mx-auto">
-              Four specialized bots designed for Pump.fun ecosystem domination
+              Built for speed, security, and success
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {bots.map((bot, idx) => {
-              const Icon = bot.icon;
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((feature, idx) => {
+              const Icon = feature.icon;
               return (
                 <Card
                   key={idx}
-                  data-testid={`bot-card-${idx}`}
-                  className={`bg-charcoal border p-8 card-hover ${
-                    activeBot === idx ? 'border-solana-green shadow-neon-green' : 'border-white/10'
-                  }`}
+                  data-testid={`feature-card-${idx}`}
+                  className="bg-charcoal border border-white/10 p-6 card-hover"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className={`p-3 rounded-sm bg-${bot.color}/10 border border-${bot.color}/30`}>
-                      <Icon className={`w-6 h-6 text-${bot.color}`} />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-heading font-semibold mb-2 text-white">{bot.name}</h3>
-                      <p className="text-muted-foreground font-body">{bot.desc}</p>
-                    </div>
+                  <div className="p-3 rounded-sm bg-solana-green/10 border border-solana-green/30 w-fit mb-4">
+                    <Icon className="w-6 h-6 text-solana-green" />
                   </div>
+                  <h3 className="text-xl font-heading font-semibold mb-2 text-white">{feature.title}</h3>
+                  <p className="text-muted-foreground font-body text-sm">{feature.desc}</p>
                 </Card>
               );
             })}
@@ -204,61 +179,33 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* How It Works */}
       <section className="py-20 px-6 border-t border-white/5">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold mb-4 text-white">
-              Choose Your Plan
+              How It Works
             </h2>
             <p className="text-xl text-muted-foreground font-body">
-              Start free, upgrade as you scale
+              Three simple steps to start sniping
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {pricing.map((plan, idx) => (
-              <Card
-                key={idx}
-                data-testid={`pricing-card-${idx}`}
-                className={`bg-charcoal border p-8 relative ${
-                  plan.popular 
-                    ? 'border-solana-green shadow-neon-green scale-105' 
-                    : 'border-white/10'
-                }`}
-              >
-                {plan.popular && (
-                  <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-solana-green text-black font-mono font-bold uppercase">
-                    Most Popular
-                  </Badge>
-                )}
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-2xl font-heading font-bold text-white mb-2">{plan.name}</h3>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-5xl font-heading font-bold text-solana-green">{plan.price}</span>
-                      {plan.period && <span className="text-muted-foreground font-mono">{plan.period}</span>}
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {steps.map((step, idx) => (
+              <div key={idx} data-testid={`step-${idx}`} className="relative">
+                <Card className="bg-charcoal border border-white/10 p-8 h-full">
+                  <div className="text-6xl font-heading font-bold text-solana-green/20 mb-4">
+                    {step.number}
                   </div>
-                  <ul className="space-y-3">
-                    {plan.features.map((feature, fIdx) => (
-                      <li key={fIdx} className="flex items-center gap-2 text-sm font-body">
-                        <Check className="w-4 h-4 text-solana-green flex-shrink-0" />
-                        <span className="text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    data-testid={`pricing-cta-${idx}`}
-                    className={`w-full font-mono font-bold uppercase tracking-wide ${
-                      plan.popular
-                        ? 'bg-solana-green text-black hover:shadow-neon-green'
-                        : 'border border-solana-purple text-solana-purple hover:bg-solana-purple/10 bg-transparent'
-                    }`}
-                  >
-                    {plan.cta}
-                  </Button>
-                </div>
-              </Card>
+                  <h3 className="text-2xl font-heading font-bold text-white mb-3">{step.title}</h3>
+                  <p className="text-muted-foreground font-body">{step.desc}</p>
+                </Card>
+                {idx < steps.length - 1 && (
+                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2">
+                    <ArrowRight className="w-8 h-8 text-solana-green" />
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -269,10 +216,10 @@ const LandingPage = () => {
         <div className="container mx-auto text-center">
           <div className="max-w-3xl mx-auto space-y-8">
             <h2 className="text-4xl sm:text-5xl font-heading font-bold text-white">
-              Ready to <span className="text-solana-green glow-green">Dominate</span> Pump.fun?
+              Ready to Catch the Next <span className="text-solana-green glow-green">100x</span>?
             </h2>
             <p className="text-xl text-muted-foreground font-body">
-              Connect your Phantom wallet and start automating your trading strategies in minutes.
+              Join traders who never miss a Pump.fun launch. 100% free, no subscription required.
             </p>
             {!connected && (
               <div className="flex justify-center">
@@ -286,7 +233,7 @@ const LandingPage = () => {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8 px-6">
         <div className="container mx-auto text-center text-muted-foreground font-mono text-sm">
-          <p>© 2025 Solana Bot Platform. All rights reserved.</p>
+          <p>© 2025 PumpSniper. Free forever. Snipe responsibly.</p>
         </div>
       </footer>
     </div>
