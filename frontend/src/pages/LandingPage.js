@@ -64,13 +64,33 @@ const LandingPage = () => {
 
     initializeStats();
 
-    // Increment counters every 3-5 seconds (realistic Pump.fun rate)
-    // ~14 tokens per minute = 1 token every 4.3 seconds
+    // Increment counters every 1-2 seconds with variable amounts
+    // Pump.fun can have bursts of multiple tokens launching simultaneously
     const interval = setInterval(() => {
       setStats(prev => {
-        const newTotal = prev.totalTokens + 1;
-        // 1.2% chance of a 10x token
-        const newSuccess = Math.random() < 0.012 ? prev.successfulTokens + 1 : prev.successfulTokens;
+        // Randomly add 1, 2, or 3 tokens
+        // 50% chance of 1 token, 35% chance of 2 tokens, 15% chance of 3 tokens
+        const random = Math.random();
+        let tokensToAdd;
+        if (random < 0.5) {
+          tokensToAdd = 1;
+        } else if (random < 0.85) {
+          tokensToAdd = 2;
+        } else {
+          tokensToAdd = 3;
+        }
+        
+        const newTotal = prev.totalTokens + tokensToAdd;
+        
+        // For each new token, check if it's a 10x winner (1.2% chance each)
+        let successToAdd = 0;
+        for (let i = 0; i < tokensToAdd; i++) {
+          if (Math.random() < 0.012) {
+            successToAdd++;
+          }
+        }
+        
+        const newSuccess = prev.successfulTokens + successToAdd;
         
         const updated = {
           totalTokens: newTotal,
@@ -82,7 +102,7 @@ const LandingPage = () => {
         
         return updated;
       });
-    }, Math.random() * 2000 + 3000); // Random between 3-5 seconds
+    }, Math.random() * 1000 + 1000); // Random between 1-2 seconds
 
     return () => clearInterval(interval);
   }, []);
