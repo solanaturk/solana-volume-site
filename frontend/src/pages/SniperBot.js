@@ -155,10 +155,10 @@ const SniperBot = () => {
                 </span>
               </div>
               <div className="hidden md:flex items-center gap-6">
-                <Button variant="ghost" className="font-mono" onClick={() => navigate('/dashboard')}>Dashboard</Button>
-                <Button variant="ghost" className="font-mono text-solana-green" onClick={() => navigate('/bots')}>Sniper</Button>
-                <Button variant="ghost" className="font-mono" onClick={() => navigate('/wallets')}>Wallets</Button>
-                <Button variant="ghost" className="font-mono" onClick={() => navigate('/analytics')}>Analytics</Button>
+                <Button variant="ghost" className="font-mono" onClick={() => navigate('/dashboard')}>{t('nav.dashboard')}</Button>
+                <Button variant="ghost" className="font-mono text-solana-green" onClick={() => navigate('/bots')}>{t('nav.sniper')}</Button>
+                <Button variant="ghost" className="font-mono" onClick={() => navigate('/wallets')}>{t('nav.wallets')}</Button>
+                <Button variant="ghost" className="font-mono" onClick={() => navigate('/analytics')}>{t('nav.analytics')}</Button>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -173,8 +173,8 @@ const SniperBot = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-heading font-bold text-white mb-2">Sniper Bots</h1>
-            <p className="text-muted-foreground font-body">Configure and manage your Pump.fun sniping bots</p>
+            <h1 className="text-4xl font-heading font-bold text-white mb-2">{t('sniper.title')}</h1>
+            <p className="text-muted-foreground font-body">{t('sniper.subtitle')}</p>
           </div>
           <Button 
             data-testid="create-bot-btn"
@@ -182,7 +182,7 @@ const SniperBot = () => {
             className="bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase"
           >
             <Plus className="w-4 h-4 mr-2" />
-            Create Bot
+            {t('sniper.create_bot')}
           </Button>
         </div>
 
