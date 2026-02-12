@@ -36,16 +36,14 @@ const SniperBot = () => {
   const walletAddress = publicKey?.toString() || '';
 
   useEffect(() => {
-    if (!connected) {
-      navigate('/');
-      return;
+    if (connected) {
+      fetchBots();
+      fetchNewTokens();
+      
+      // Refresh new tokens every 10 seconds
+      const interval = setInterval(fetchNewTokens, 10000);
+      return () => clearInterval(interval);
     }
-    fetchBots();
-    fetchNewTokens();
-    
-    // Refresh new tokens every 10 seconds
-    const interval = setInterval(fetchNewTokens, 10000);
-    return () => clearInterval(interval);
   }, [connected]);
 
   const fetchBots = async () => {
