@@ -152,12 +152,63 @@ const SniperBot = () => {
       return;
     }
 
-    toast.info('Preparing snipe transaction...');
-    // In production, this would build and send the transaction
-    // For now, just show a success message
-    setTimeout(() => {
-      toast.success('Transaction prepared! Sign in your wallet.');
-    }, 1000);
+    toast.info('Building swap transaction...');
+    
+    try {
+      // Build swap transaction
+      const swapResponse = await axios.post(`${API}/swap/build`, {
+        user_pubkey: publicKey.toString(),
+        token_address: tokenAddress,
+        amount_sol: 0.1,
+        slippage_bps: 100
+      });
+
+      const { transaction } = swapResponse.data;
+      
+      // TODO: Sign and send with Phantom
+      toast.success('Ready to sign! (Manual signing needed)');
+      
+    } catch (error) {
+      toast.error('Failed to build transaction');
+      console.error(error);
+    }
+  };
+
+  const handleSellPosition = async (position) => {
+    if (!publicKey) {
+      toast.error('Please connect your wallet');
+      return;
+    }
+
+    if (!window.confirm(`Sell ${position.token_symbol} for ${(position.tokens_received * position.current_price_sol).toFixed(4)} SOL?`)) {
+      return;
+    }
+
+    toast.info('Building sell transaction...');
+    
+    try {
+      // Build sell transaction (TOKEN → SOL)
+      const swapResponse = await axios.post(`${API}/swap/build`, {
+        user_pubkey: publicKey.toString(),
+        token_address: position.token_address,
+        amount_sol: position.tokens_received * position.current_price_sol,
+        slippage_bps: 100
+      });
+
+      // TODO: Sign and send
+      toast.success('Ready to sell! (Manual signing needed)');
+      
+      // Mark as sold
+      await axios.patch(`${API}/positions/${position.id}/sell`, {
+        sell_transaction: 'pending_signature'
+      });
+      
+      fetchPositions();
+      
+    } catch (error) {
+      toast.error('Failed to sell');
+      console.error(error);
+    }
   };
 
   return (
