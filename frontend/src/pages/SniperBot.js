@@ -12,6 +12,9 @@ import { toast } from 'sonner';
 import { Sparkles, Crosshair, Plus, Play, Pause, Trash2, Target, Clock } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageToggle } from '@/components/LanguageToggle';
+import { WalletBalance } from '@/components/WalletBalance';
+import { SellTargetSelector } from '@/components/SellTargetSelector';
+import { PositionsTable } from '@/components/PositionsTable';
 import axios from 'axios';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
@@ -180,6 +183,7 @@ const SniperBot = () => {
             </div>
             <div className="flex items-center gap-4">
               <LanguageToggle />
+              <WalletBalance />
               <WalletMultiButton data-testid="wallet-button" />
             </div>
           </div>
