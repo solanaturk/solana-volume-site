@@ -62,6 +62,7 @@ class SniperBot(BaseModel):
     auto_buy: bool = True
     min_liquidity: float = 0.0
     max_market_cap: float = 0.0
+    sell_target_multiplier: float = 2.0  # 2x, 3x, 5x, 10x etc
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     total_snipes: int = 0
     successful_snipes: int = 0
@@ -75,6 +76,7 @@ class SniperBotCreate(BaseModel):
     auto_buy: bool = True
     min_liquidity: Optional[float] = 0.0
     max_market_cap: Optional[float] = 0.0
+    sell_target_multiplier: Optional[float] = 2.0
 
 class Transaction(BaseModel):
     model_config = ConfigDict(extra="ignore")
