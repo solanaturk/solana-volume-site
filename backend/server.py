@@ -13,6 +13,7 @@ import asyncio
 
 from services.solana_service import solana_service
 from services.pumpfun_service import pumpfun_service
+from models.position import Position, PositionCreate
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -317,6 +318,64 @@ async def get_user_analytics(user_id: str):
         "avg_trade_size": total_volume / total_trades if total_trades > 0 else 0,
         "successful_snipes": successful_snipes
     }
+
+# Position Routes
+@api_router.post("/positions", response_model=Position)
+async def create_position(position_data: PositionCreate):
+    position_obj = Position(**position_data.model_dump())
+    doc = position_obj.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    if doc.get('sold_at'):
+        doc['sold_at'] = doc['sold_at'].isoformat()
+    
+    await db.positions.insert_one(doc)
+    return position_obj
+
+@api_router.get("/positions/{user_id}", response_model=List[Position])
+async def get_user_positions(user_id: str, status: Optional[str] = None):
+    query = {"user_id": user_id}
+    if status:
+        query["status"] = status
+    
+    positions = await db.positions.find(query, {"_id": 0}).sort("created_at", -1).to_list(100)
+    
+    # Update current prices and P&L
+    for pos in positions:
+        if isinstance(pos['created_at'], str):
+            pos['created_at'] = datetime.fromisoformat(pos['created_at'])
+        if pos.get('sold_at') and isinstance(pos['sold_at'], str):
+            pos['sold_at'] = datetime.fromisoformat(pos['sold_at'])
+        
+        if pos['status'] == 'holding':
+            # Get current price
+            current_price = await solana_service.get_token_price(pos['token_address'])
+            pos['current_price_sol'] = current_price
+            
+            # Calculate P&L
+            if pos['tokens_received'] > 0:
+                current_value = pos['tokens_received'] * current_price
+                pos['profit_loss_sol'] = current_value - pos['buy_amount_sol']
+                pos['profit_loss_percent'] = (current_value / pos['buy_amount_sol'] - 1) * 100
+    
+    return positions
+
+@api_router.patch("/positions/{position_id}/sell")
+async def mark_position_sold(position_id: str, sell_transaction: str):
+    result = await db.positions.update_one(
+        {"id": position_id},
+        {
+            "$set": {
+                "status": "sold",
+                "sell_transaction": sell_transaction,
+                "sold_at": datetime.now(timezone.utc).isoformat()
+            }
+        }
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Position not found")
+    
+    return {"message": "Position marked as sold"}
 
 # Background task for bot monitoring
 async def start_bot_monitoring(bot_id: str):
