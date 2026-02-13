@@ -347,9 +347,11 @@ async def get_user_positions(user_id: str, status: Optional[str] = None):
             pos['sold_at'] = datetime.fromisoformat(pos['sold_at'])
         
         if pos['status'] == 'holding':
-            # Get current price
+            # Get current price and market cap
             current_price = await solana_service.get_token_price(pos['token_address'])
+            market_cap = await solana_service.get_token_market_cap(pos['token_address'])
             pos['current_price_sol'] = current_price
+            pos['market_cap_usd'] = market_cap
             
             # Calculate P&L
             if pos['tokens_received'] > 0:

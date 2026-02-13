@@ -16,6 +16,7 @@ class Position(BaseModel):
     buy_amount_sol: float
     buy_price_sol: float
     current_price_sol: float = 0.0
+    market_cap_usd: float = 0.0
     tokens_received: float = 0.0
     target_multiplier: float = 2.0
     status: str = "holding"  # holding, sold, failed
