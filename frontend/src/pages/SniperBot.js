@@ -24,6 +24,7 @@ const SniperBot = () => {
   const { t, language } = useLanguage();
   const [bots, setBots] = useState([]);
   const [newTokens, setNewTokens] = useState([]);
+  const [positions, setPositions] = useState([]);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -32,7 +33,8 @@ const SniperBot = () => {
     slippage_bps: '100',
     auto_buy: true,
     min_liquidity: '0',
-    max_market_cap: '0'
+    max_market_cap: '0',
+    sell_target_multiplier: '2'
   });
 
   const userId = publicKey?.toString() || 'demo-user';
@@ -42,9 +44,13 @@ const SniperBot = () => {
     if (connected) {
       fetchBots();
       fetchNewTokens();
+      fetchPositions();
       
       // Refresh new tokens every 10 seconds
-      const interval = setInterval(fetchNewTokens, 10000);
+      const interval = setInterval(() => {
+        fetchNewTokens();
+        fetchPositions();
+      }, 10000);
       return () => clearInterval(interval);
     }
   }, [connected]);
@@ -67,6 +73,15 @@ const SniperBot = () => {
     }
   };
 
+  const fetchPositions = async () => {
+    try {
+      const response = await axios.get(`${API}/positions/${userId}?status=holding`);
+      setPositions(response.data || []);
+    } catch (error) {
+      console.error('Error fetching positions:', error);
+    }
+  };
+
   const createBot = async (e) => {
     e.preventDefault();
     if (!walletAddress) {
@@ -83,7 +98,8 @@ const SniperBot = () => {
         buy_amount_sol: parseFloat(formData.buy_amount_sol),
         slippage_bps: parseInt(formData.slippage_bps),
         min_liquidity: parseFloat(formData.min_liquidity) || 0,
-        max_market_cap: parseFloat(formData.max_market_cap) || 0
+        max_market_cap: parseFloat(formData.max_market_cap) || 0,
+        sell_target_multiplier: parseFloat(formData.sell_target_multiplier) || 2.0
       });
       toast.success('Sniper bot created successfully!');
       setShowCreateForm(false);
@@ -93,7 +109,8 @@ const SniperBot = () => {
         slippage_bps: '100',
         auto_buy: true,
         min_liquidity: '0',
-        max_market_cap: '0'
+        max_market_cap: '0',
+        sell_target_multiplier: '2'
       });
       fetchBots();
     } catch (error) {
