@@ -47,6 +47,26 @@ class SolanaService:
             logger.error(f"Error getting token price: {e}")
             return 0.0
     
+    async def get_token_market_cap(self, token_address: str) -> float:
+        """Get token market cap in USD"""
+        try:
+            # Use DexScreener API for market cap
+            async with aiohttp.ClientSession() as session:
+                async with session.get(
+                    f'https://api.dexscreener.com/latest/dex/tokens/{token_address}'
+                ) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        pairs = data.get('pairs', [])
+                        if pairs:
+                            # Get the first pair (usually highest liquidity)
+                            market_cap = pairs[0].get('fdv', 0)  # Fully Diluted Value
+                            return float(market_cap) if market_cap else 0.0
+            return 0.0
+        except Exception as e:
+            logger.error(f"Error getting market cap: {e}")
+            return 0.0
+    
     async def get_swap_quote(self, input_mint: str, output_mint: str, amount_lamports: int, slippage_bps: int = 100):
         """Get swap quote from Jupiter aggregator"""
         try:
