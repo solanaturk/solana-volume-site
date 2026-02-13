@@ -51,10 +51,10 @@ export const PositionsTable = ({ positions, onSell, language }) => {
                   
                   <div>
                     <p className="text-xs text-muted-foreground font-mono">
-                      {language === 'en' ? 'Current' : 'Güncel'}
+                      Market Cap
                     </p>
                     <p className="font-mono font-bold text-white">
-                      {(position.tokens_received * position.current_price_sol).toFixed(4)} SOL
+                      ${position.market_cap_usd > 0 ? (position.market_cap_usd / 1000).toFixed(1) + 'K' : '---'}
                     </p>
                   </div>
                   
