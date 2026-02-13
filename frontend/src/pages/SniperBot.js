@@ -409,6 +409,23 @@ const SniperBot = () => {
           </Card>
         )}
 
+        {/* Active Positions */}
+        <Card className="bg-charcoal border border-white/10 p-6 mb-8">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-heading font-bold text-white">
+              {language === 'en' ? 'Active Positions' : 'Aktif Pozisyonlar'}
+            </h2>
+            <Badge className="bg-solana-green/20 text-solana-green border-solana-green/30 font-mono">
+              {positions.length} {language === 'en' ? 'HOLDING' : 'TUTULYOR'}
+            </Badge>
+          </div>
+          <PositionsTable 
+            positions={positions} 
+            onSell={handleSellPosition}
+            language={language}
+          />
+        </Card>
+
         {/* Bots List */}
         {bots.length === 0 ? (
           <Card className="bg-charcoal border border-white/10 p-12 text-center">
