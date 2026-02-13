@@ -357,7 +357,7 @@ const SniperBot = () => {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="max_market_cap" className="text-white font-mono uppercase text-sm">Max Market Cap (SOL)</Label>
+                  <Label htmlFor="max_market_cap" className="text-white font-mono uppercase text-sm">Max Market Cap (USD)</Label>
                   <Input
                     id="max_market_cap"
                     data-testid="max-market-cap-input"
