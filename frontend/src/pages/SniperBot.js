@@ -318,6 +318,11 @@ const SniperBot = () => {
                     placeholder="0 (no filter)"
                   />
                 </div>
+                <SellTargetSelector
+                  value={formData.sell_target_multiplier}
+                  onChange={(value) => setFormData({ ...formData, sell_target_multiplier: value })}
+                  language={language}
+                />
                 <div className="md:col-span-2 flex items-center justify-between p-4 bg-obsidian border border-white/5 rounded-sm">
                   <div>
                     <p className="text-white font-body font-medium">Auto-Buy New Tokens</p>
