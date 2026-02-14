@@ -8,7 +8,6 @@ import { Badge } from '@/components/ui/badge';
 import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageToggle } from '@/components/LanguageToggle';
-import { CandleChart } from '@/components/CandleChart';
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -204,65 +203,53 @@ const LandingPage = () => {
 
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-6">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <Badge className="bg-solana-purple/20 text-solana-purple border-solana-purple/30 font-mono uppercase tracking-wider">
-                {t('landing.badge')}
-              </Badge>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold leading-tight">
-                <span className="glow-green text-solana-green">{t('landing.hero_title_1')}</span>
-                <br />
-                <span className="text-white">{t('landing.hero_title_2')}</span>
-                <br />
-                <span className="glow-purple text-solana-purple">{t('landing.hero_title_3')}</span>
-              </h1>
-              <p className="text-xl text-muted-foreground leading-relaxed font-body">
-                {t('landing.hero_desc')}
-              </p>
-              <div className="flex items-center gap-6">
-                <div className="bg-charcoal border border-solana-green/30 rounded-lg p-4">
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span className="text-3xl font-heading font-bold text-solana-green">
-                      {stats.totalTokens.toLocaleString()}
-                    </span>
-                    <span className="text-muted-foreground font-mono text-sm">
-                      {language === 'en' ? 'tokens today' : 'token bugün'}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg font-heading font-bold text-white">{stats.successfulTokens}</span>
-                    <span className="text-xs text-muted-foreground font-mono">
-                      {language === 'en' ? 'made 10x+' : 'tanesi 10x yaptı'}
-                    </span>
-                  </div>
+        <div className="container mx-auto max-w-5xl">
+          <div className="text-center space-y-8">
+            <Badge className="bg-brand-gold/20 text-brand-gold border-brand-gold/30 font-mono uppercase tracking-wider">
+              {t('landing.badge')}
+            </Badge>
+            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-heading font-bold leading-tight">
+              <span className="glow-green text-brand-gold">{t('landing.hero_title_1')}</span>
+              <br />
+              <span className="text-white">{t('landing.hero_title_2')}</span>
+              <br />
+              <span className="glow-purple text-brand-gold">{t('landing.hero_title_3')}</span>
+            </h1>
+            <p className="text-xl text-muted-foreground leading-relaxed font-body max-w-3xl mx-auto">
+              {t('landing.hero_desc')}
+            </p>
+            <div className="flex justify-center">
+              <div className="bg-charcoal border border-brand-gold/30 rounded-lg p-6 inline-block">
+                <div className="flex items-baseline gap-3 mb-2">
+                  <span className="text-5xl font-heading font-bold text-brand-gold">
+                    {stats.totalTokens.toLocaleString()}
+                  </span>
+                  <span className="text-muted-foreground font-mono text-base">
+                    {language === 'en' ? 'tokens today' : 'token bugün'}
+                  </span>
                 </div>
-              </div>
-              <div className="flex gap-4">
-                {connected ? (
-                  <Button 
-                    data-testid="hero-dashboard-btn"
-                    size="lg" 
-                    onClick={() => navigate('/dashboard')} 
-                    className="bg-solana-green text-black hover:shadow-neon-green font-mono font-bold uppercase tracking-wide px-8 py-6 text-lg"
-                  >
-                    {t('landing.start_sniping')}
-                  </Button>
-                ) : (
-                  <WalletMultiButton data-testid="hero-connect-wallet-btn" />
-                )}
+                <div className="flex items-center gap-2 justify-center">
+                  <span className="text-2xl font-heading font-bold text-white">{stats.successfulTokens}</span>
+                  <span className="text-sm text-muted-foreground font-mono">
+                    {language === 'en' ? 'made 10x+' : 'tanesi 10x yaptı'}
+                  </span>
+                </div>
               </div>
             </div>
-            <div className="relative">
-              <div className="rounded-lg border border-brand-gold/30 p-6 bg-black/50 backdrop-blur-sm">
-                <CandleChart />
-              </div>
-              <div className="absolute -bottom-6 -right-6 bg-charcoal border border-brand-gold/30 p-4 rounded-lg shadow-neon-gold">
-                <div className="flex items-center gap-2">
-                  <Crosshair className="w-5 h-5 text-brand-gold animate-pulse" />
-                  <span className="font-mono text-sm text-white">{t('landing.monitoring_247')}</span>
-                </div>
-              </div>
+            <div className="flex justify-center gap-4 pt-4">
+              {connected ? (
+                <Button 
+                  data-testid="hero-dashboard-btn"
+                  size="lg" 
+                  onClick={() => navigate('/dashboard')} 
+                  className="bg-brand-gold text-black hover:shadow-neon-gold font-mono font-bold uppercase tracking-wide px-12 py-7 text-xl"
+                >
+                  {t('landing.start_sniping')}
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              ) : (
+                <WalletMultiButton data-testid="hero-connect-wallet-btn" />
+              )}
             </div>
           </div>
         </div>
