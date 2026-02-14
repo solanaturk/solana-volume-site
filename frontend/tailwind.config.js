@@ -5,9 +5,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'solana-green': '#14F195',
-        'solana-purple': '#9945FF',
-        'obsidian': '#050505',
+        'solana-green': '#E49E00',
+        'solana-purple': '#E49E00',
+        'brand-gold': '#E49E00',
+        'obsidian': '#000000',
         'charcoal': '#0A0A0A',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -49,8 +50,9 @@ module.exports = {
         mono: ['JetBrains Mono', 'monospace'],
       },
       boxShadow: {
-        'neon-green': '0 0 10px rgba(20, 241, 149, 0.3), 0 0 20px rgba(20, 241, 149, 0.1)',
-        'neon-purple': '0 0 10px rgba(153, 69, 255, 0.3), 0 0 20px rgba(153, 69, 255, 0.1)',
+        'neon-green': '0 0 10px rgba(228, 158, 0, 0.5), 0 0 20px rgba(228, 158, 0, 0.3)',
+        'neon-purple': '0 0 10px rgba(228, 158, 0, 0.5), 0 0 20px rgba(228, 158, 0, 0.3)',
+        'neon-gold': '0 0 10px rgba(228, 158, 0, 0.5), 0 0 20px rgba(228, 158, 0, 0.3)',
       },
       borderRadius: {
         lg: 'var(--radius)',

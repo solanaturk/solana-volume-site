@@ -15,48 +15,48 @@ code {
 
 @layer base {
     :root {
-        --background: 0 0% 2%;
-        --foreground: 0 0% 98%;
+        --background: 0 0% 0%;
+        --foreground: 39 100% 45%;
         --card: 0 0% 4%;
-        --card-foreground: 0 0% 98%;
+        --card-foreground: 39 100% 45%;
         --popover: 0 0% 4%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 155 89% 51%;
+        --popover-foreground: 39 100% 45%;
+        --primary: 39 100% 45%;
         --primary-foreground: 0 0% 0%;
-        --secondary: 263 100% 64%;
-        --secondary-foreground: 0 0% 98%;
+        --secondary: 39 100% 45%;
+        --secondary-foreground: 0 0% 0%;
         --muted: 0 0% 15%;
         --muted-foreground: 0 0% 64%;
         --accent: 0 0% 15%;
-        --accent-foreground: 0 0% 98%;
+        --accent-foreground: 39 100% 45%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 15%;
         --input: 0 0% 15%;
-        --ring: 155 89% 51%;
+        --ring: 39 100% 45%;
         --radius: 0.25rem;
     }
 
     .dark {
-        --background: 0 0% 2%;
-        --foreground: 0 0% 98%;
+        --background: 0 0% 0%;
+        --foreground: 39 100% 45%;
         --card: 0 0% 4%;
-        --card-foreground: 0 0% 98%;
+        --card-foreground: 39 100% 45%;
         --popover: 0 0% 4%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 155 89% 51%;
+        --popover-foreground: 39 100% 45%;
+        --primary: 39 100% 45%;
         --primary-foreground: 0 0% 0%;
-        --secondary: 263 100% 64%;
-        --secondary-foreground: 0 0% 98%;
+        --secondary: 39 100% 45%;
+        --secondary-foreground: 0 0% 0%;
         --muted: 0 0% 15%;
         --muted-foreground: 0 0% 64%;
         --accent: 0 0% 15%;
-        --accent-foreground: 0 0% 98%;
+        --accent-foreground: 39 100% 45%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 98%;
         --border: 0 0% 15%;
         --input: 0 0% 15%;
-        --ring: 155 89% 51%;
+        --ring: 39 100% 45%;
     }
 }
 
@@ -65,10 +65,10 @@ code {
         @apply border-border;
     }
     body {
-        @apply bg-obsidian text-foreground;
+        @apply bg-black text-foreground;
         background-image: 
-            radial-gradient(circle at 20% 50%, rgba(153, 69, 255, 0.03) 0%, transparent 50%),
-            radial-gradient(circle at 80% 50%, rgba(20, 241, 149, 0.03) 0%, transparent 50%);
+            radial-gradient(circle at 20% 50%, rgba(228, 158, 0, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 80% 50%, rgba(228, 158, 0, 0.05) 0%, transparent 50%);
         background-attachment: fixed;
     }
     h1, h2, h3, h4, h5, h6 {
