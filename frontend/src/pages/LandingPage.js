@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Crosshair, Sparkles, ArrowRight, Zap, Shield, Clock, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageToggle } from '@/components/LanguageToggle';
+import { CandleChart } from '@/components/CandleChart';
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -253,14 +254,12 @@ const LandingPage = () => {
               </div>
             </div>
             <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1737505599162-d9932323a889?crop=entropy&cs=srgb&fm=jpg&q=85"
-                alt="Solana Trading"
-                className="rounded-lg border border-solana-green/30 shadow-neon-green"
-              />
-              <div className="absolute -bottom-6 -right-6 bg-charcoal border border-solana-green/30 p-4 rounded-lg">
+              <div className="rounded-lg border border-brand-gold/30 p-6 bg-black/50 backdrop-blur-sm">
+                <CandleChart />
+              </div>
+              <div className="absolute -bottom-6 -right-6 bg-charcoal border border-brand-gold/30 p-4 rounded-lg shadow-neon-gold">
                 <div className="flex items-center gap-2">
-                  <Crosshair className="w-5 h-5 text-solana-green animate-pulse" />
+                  <Crosshair className="w-5 h-5 text-brand-gold animate-pulse" />
                   <span className="font-mono text-sm text-white">{t('landing.monitoring_247')}</span>
                 </div>
               </div>
