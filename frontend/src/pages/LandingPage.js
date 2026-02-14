@@ -39,8 +39,8 @@ const LandingPage = () => {
         const averageTokensPerHour = 850;
         const initialTotal = Math.floor(elapsedHours * averageTokensPerHour);
         
-        // ~3% success rate for 10x (300 out of 10,000) - more successful tokens
-        const initialSuccess = Math.floor(initialTotal * 0.03);
+        // ~8% success rate for 10x (800 out of 10,000) - highly optimistic market
+        const initialSuccess = Math.floor(initialTotal * 0.08);
         
         setStats({
           totalTokens: initialTotal,
@@ -82,10 +82,10 @@ const LandingPage = () => {
         
         const newTotal = prev.totalTokens + tokensToAdd;
         
-        // For each new token, check if it's a 10x winner (3% chance each)
+        // For each new token, check if it's a 10x winner (8% chance each)
         let successToAdd = 0;
         for (let i = 0; i < tokensToAdd; i++) {
-          if (Math.random() < 0.03) {
+          if (Math.random() < 0.08) {
             successToAdd++;
           }
         }
